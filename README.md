@@ -109,6 +109,9 @@ copyright or licence, and appear to be treated as public domain. The
 packages have no restrictions on their use but we recommend you check with the
 authors to be sure".
 
+The corrected files in `poly_fixed/` are free to reuse with attribution to this
+project and to the netlib sources named above.
+
 ## The polyhedra
 
 Vertices and faces are those of the solid in the data file. Names are those of
