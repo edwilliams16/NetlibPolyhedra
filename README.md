@@ -5,6 +5,10 @@
 [netlib polyhedra database](https://netlib.org/polyhedra/). It uses a corrected
 copy of the database, in `poly_fixed/`.
 
+![Net of the truncated icosahedron, flat, partly folded and closed](images/folding.png)
+
+*The net of the truncated icosahedron (18) with Fold = 0, 0.4, 0.75 and 1.*
+
 ## Use
 
 1. Link `NetlibPolyhedron_FP.py` into the FreeCAD macro directory. Keep the
