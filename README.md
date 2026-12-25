@@ -58,10 +58,8 @@ N.make_polyhedron(doc, "J26", build="Net", fold=0.5)
 | `fix_polyhedra.py` | Makes `poly_fixed/` from `poly_all/`: `python3 fix_polyhedra.py poly_all poly_fixed` |
 | `check_polyhedra.py` | Checks data files without FreeCAD: `python3 check_polyhedra.py poly_fixed` |
 | `tests/` | `freecadcmd tests/test_netlib_polyhedron.py` builds every polyhedron both ways and compares them |
-| `poly_all/` | Input data: the netlib files with earlier corrections merged in |
-| `Netlibdata_old/` | The original netlib files, and the earlier corrections as `*_corr.txt` |
+| `poly_all/` | Input data: the [netlib files](https://netlib.org/polyhedra/) with earlier corrections to 22 of them merged in |
 | `LICENSE` | Licence of the code |
-| `makenetlibpolytope.FCMacro` | The first version of the macro, which reads `poly_all/` |
 
 The two scripts need numpy. The file format is described in
 [poly.man](https://netlib.org/polyhedra/poly.man).
@@ -107,7 +105,7 @@ files in 1996. Thanks to them and to netlib for making the data available.
 
 The code is licensed under the GNU Lesser General Public License, version 2.1
 or later: see [LICENSE](LICENSE). That licence does not cover the netlib data in
-`Netlibdata_old/`, `poly_all/` and `poly_fixed/`. The data files state no
+`poly_all/` and `poly_fixed/`. The data files state no
 copyright or licence, and appear to be treated as public domain. The
 [netlib FAQ](https://netlib.org/misc/faq.html) says that "most netlib software
 packages have no restrictions on their use but we recommend you check with the
