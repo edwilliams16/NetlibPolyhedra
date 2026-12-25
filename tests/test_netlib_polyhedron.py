@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Run with:  freecadcmd tests/test_netlib_polyhedron.py   (from the project directory)
 
 Builds every polyhedron by both routes and compares them. Set NUMBERS=0,5,137

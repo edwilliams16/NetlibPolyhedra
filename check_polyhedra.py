@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Validate netlib polyhedra files.   usage: check_polyhedra.py [-v] DIR_or_FILE ...
 
 For each file it checks, independently of FreeCAD (numpy only):

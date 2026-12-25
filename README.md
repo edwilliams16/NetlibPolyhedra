@@ -56,6 +56,7 @@ N.make_polyhedron(doc, "J26", build="Net", fold=0.5)
 | `tests/` | `freecadcmd tests/test_netlib_polyhedron.py` builds every polyhedron both ways and compares them |
 | `poly_all/` | Input data: the netlib files with earlier corrections merged in |
 | `Netlibdata_old/` | The original netlib files, and the earlier corrections as `*_corr.txt` |
+| `LICENSE` | Licence of the code |
 | `makenetlibpolytope.FCMacro` | The first version of the macro, which reads `poly_all/` |
 
 The two scripts need numpy. The file format is described in
@@ -91,6 +92,22 @@ by George W. Hart in 1996.
   For 139 and 141 an exhaustive search showed that no net in one piece avoids
   this without cutting facets. For 140 none was found.
 - Tested with FreeCAD 26.3 only.
+
+## Credits and licence
+
+The polyhedra come from the [netlib polyhedra database](https://netlib.org/polyhedra/),
+the work of Andrew Hume of AT&T Bell Laboratories; see also his report *Exact
+Descriptions of Regular and Semi-Regular Polyhedra and Their Duals*, Computing
+Science Technical Report 130, 1986. George W. Hart corrected several of the
+files in 1996. Thanks to them and to netlib for making the data available.
+
+The code is licensed under the GNU Lesser General Public License, version 2.1
+or later: see [LICENSE](LICENSE). That licence does not cover the netlib data in
+`Netlibdata_old/`, `poly_all/` and `poly_fixed/`. The data files state no
+copyright or licence, and appear to be treated as public domain. The
+[netlib FAQ](https://netlib.org/misc/faq.html) says that "most netlib software
+packages have no restrictions on their use but we recommend you check with the
+authors to be sure".
 
 ## The polyhedra
 

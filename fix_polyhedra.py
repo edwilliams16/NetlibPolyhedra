@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LGPL-2.1-or-later
 """Build the corrected data set:   fix_polyhedra.py SRC_DIR DST_DIR
 Every file is copied; only sections with a demonstrable defect are rewritten, and each rewritten
 file says what was changed in its :comment section.  Needs numpy; uses check_polyhedra.py.
+The data come from https://netlib.org/polyhedra: see README.md for credits.
 """
 import sys, os, math, random, re
 from collections import defaultdict, Counter

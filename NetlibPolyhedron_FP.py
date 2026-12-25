@@ -17,6 +17,9 @@ This file must be in the FreeCAD macro directory under its own name, because
 saved documents import the proxy classes from it. The data files are expected
 in the folder poly_fixed beside this file (beside the real file if this is a
 symbolic link).
+
+The data come from https://netlib.org/polyhedra, by Andrew Hume of AT&T Bell
+Laboratories, with corrections by George W. Hart and others: see README.md.
 """
 
 __Name__ = "NetlibPolyhedron_FP"
