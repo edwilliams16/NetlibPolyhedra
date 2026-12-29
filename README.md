@@ -9,19 +9,27 @@ copy of the database, in `poly_fixed/`.
 
 *The net of the truncated icosahedron (18) with Fold = 0, 0.4, 0.75 and 1.*
 
+## Install
+
+With the Addon Manager: in its preferences, add the custom repository
+`https://github.com/edwilliams16/NetlibPolyhedra` with branch `main`. Then
+install NetlibPolyhedra from the list and restart FreeCAD. The macro is
+`NetlibPolyhedron.FCMacro`.
+
+By hand: link `NetlibPolyhedron_FP.py` into the FreeCAD macro directory. Keep
+the name: saved documents need it there to recompute. For FreeCAD 26.3 on Linux:
+
+```
+ln -s "$PWD/NetlibPolyhedron_FP.py" ~/.local/share/FreeCAD/v26-3/Macro/
+```
+
+If you copy the file instead, copy the folder `poly_fixed` beside it.
+
 ## Use
 
-1. Link `NetlibPolyhedron_FP.py` into the FreeCAD macro directory. Keep the
-   name: saved documents need it there to recompute. For FreeCAD 26.3 on Linux:
-
-   ```
-   ln -s "$PWD/NetlibPolyhedron_FP.py" ~/.local/share/FreeCAD/v26-3/Macro/
-   ```
-
-   If you copy the file instead, copy the folder `poly_fixed` beside it.
-2. Run the macro. Search by number, name or Johnson number (`J26`), set the
+1. Run the macro. Search by number, name or Johnson number (`J26`), set the
    longest edge, and choose the solid, the folding net, or both.
-3. Double-click a net to fold it with a slider. OK keeps the fold, as one undo
+2. Double-click a net to fold it with a slider. OK keeps the fold, as one undo
    step; Cancel restores it.
 
 The solid is made directly from its faces. The net makes the same solid
@@ -54,19 +62,28 @@ N.make_polyhedron(doc, "J26", build="Net", fold=0.5)
 | File | Contents |
 |---|---|
 | `NetlibPolyhedron_FP.py` | The macro |
+| `NetlibPolyhedron.FCMacro` | Starts the macro when it is installed by the Addon Manager |
+| `package.xml` | Description for the Addon Manager |
 | `poly_fixed/` | Corrected data, used by the macro |
+| `LICENSE` | Licence of the code |
+
+The `main` branch holds only what the macro needs. The [`dev` branch](https://github.com/edwilliams16/NetlibPolyhedra/tree/dev)
+has the same files and also:
+
+| File | Contents |
+|---|---|
 | `fix_polyhedra.py` | Makes `poly_fixed/` from `poly_all/`: `python3 fix_polyhedra.py poly_all poly_fixed` |
 | `check_polyhedra.py` | Checks data files without FreeCAD: `python3 check_polyhedra.py poly_fixed` |
 | `tests/` | `freecadcmd tests/test_netlib_polyhedron.py` builds every polyhedron both ways and compares them |
 | `poly_all/` | Input data: the [netlib files](https://netlib.org/polyhedra/) with earlier corrections to 22 of them merged in |
-| `LICENSE` | Licence of the code |
 
 The two scripts need numpy. The file format is described in
 [poly.man](https://netlib.org/polyhedra/poly.man).
 
 ## What was corrected
 
-42 of the 142 files in `poly_fixed/` differ from `poly_all/`. Each of them says
+42 of the 142 files in `poly_fixed/` differ from the input data in
+[`poly_all/`](https://github.com/edwilliams16/NetlibPolyhedra/tree/dev/poly_all), on the `dev` branch. Each of them says
 what was changed in its `:comment` section.
 
 | Files | Problem | Correction |

@@ -13,8 +13,9 @@ From Python:
     N.make_polyhedron(doc, 70, build="Faces", edge_length=10)
     N.make_polyhedron(doc, "J26", build="Net", fold=0.5)
 
-This file must be in the FreeCAD macro directory under its own name, because
-saved documents import the proxy classes from it. The data files are expected
+FreeCAD must be able to import this file under its own name, because saved
+documents import the proxy classes from it: install it with the Addon Manager,
+or put it in the macro directory. The data files are expected
 in the folder poly_fixed beside this file (beside the real file if this is a
 symbolic link).
 
@@ -25,8 +26,8 @@ Laboratories, with corrections by George W. Hart and others: see README.md.
 __Name__ = "NetlibPolyhedron_FP"
 __Comment__ = "Parametric polyhedra and folding nets from the netlib polyhedra database."
 __Author__ = "Ed Williams"
-__Version__ = "1.0.1"
-__Date__ = "2026-12-25"
+__Version__ = "1.1.0"
+__Date__ = "2026-12-28"
 __License__ = "LGPL-2.1-or-later"
 __Requires__ = "FreeCAD >= 1.1"
 __Help__ = "Run the macro and pick a polyhedron. Double-click a net to fold it."

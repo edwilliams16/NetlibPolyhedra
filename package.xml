@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>NetlibPolyhedra</name>
+  <description>Parametric solids and folding nets of the 142 polyhedra in the netlib polyhedra database</description>
+  <version>1.1.0</version>
+  <date>2026-12-28</date>
+
+  <maintainer email="ed@edwilliams.org">Ed Williams</maintainer>
+  <author email="ed@edwilliams.org">Ed Williams</author>
+  <license file="LICENSE">LGPL-2.1-or-later</license>
+
+  <icon>images/icon.svg</icon>
+  <freecadmin>1.1.0</freecadmin>
+
+  <url type="repository" branch="main">https://github.com/edwilliams16/NetlibPolyhedra</url>
+  <url type="readme">https://raw.githubusercontent.com/edwilliams16/NetlibPolyhedra/main/README.md</url>
+  <url type="bugtracker">https://github.com/edwilliams16/NetlibPolyhedra/issues</url>
+
+  <depend type="python">numpy</depend>
+
+  <content>
+    <macro>
+      <name>Netlib Polyhedron</name>
+      <file>NetlibPolyhedron.FCMacro</file>
+    </macro>
+  </content>
+
+  <tag>polyhedra</tag>
+  <tag>polyhedron</tag>
+  <tag>net</tag>
+  <tag>unfold</tag>
+  <tag>parametric</tag>
+</package>
