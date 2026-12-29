@@ -28,7 +28,7 @@ If you copy the file instead, copy the folder `poly_fixed` beside it.
 ### Toolbar button
 
 The Addon Manager does not make a toolbar button for this macro. To add one
-with the <img src="images/icon.svg" width="20" height="20" alt="soccer ball"> icon:
+with the <img src="images/soccer_ball.svg" width="20" height="20" alt="soccer ball"> icon:
 
 1. Open Tools → Customize → Macros. Choose `NetlibPolyhedron.FCMacro` as the
    macro, and enter a menu text such as `Netlib Polyhedron`.
@@ -36,7 +36,8 @@ with the <img src="images/icon.svg" width="20" height="20" alt="soccer ball"> ic
    `Mod/NetlibPolyhedra/images` in your FreeCAD user data directory. For
    FreeCAD 26.3 on Linux that is
    `~/.local/share/FreeCAD/v26-3/Mod/NetlibPolyhedra/images`. If the file
-   dialog hides `.local`, type the path. Then pick `icon`.
+   dialog hides `.local`, type the path. The new icon is added at the end of
+   the icons shown: scroll down to the last one and pick `soccer_ball`.
 3. Click Add.
 4. On the Toolbars tab, choose the category Macros on the left. On the right,
    choose Global to have the button in every workbench, and click New to make a
