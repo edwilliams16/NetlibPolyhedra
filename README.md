@@ -25,6 +25,25 @@ ln -s "$PWD/NetlibPolyhedron_FP.py" ~/.local/share/FreeCAD/v26-3/Macro/
 
 If you copy the file instead, copy the folder `poly_fixed` beside it.
 
+### Toolbar button
+
+The Addon Manager does not make a toolbar button for this macro. To add one
+with the <img src="images/icon.svg" width="20" height="20" alt="soccer ball"> icon:
+
+1. Open Tools → Customize → Macros. Choose `NetlibPolyhedron.FCMacro` as the
+   macro, and enter a menu text such as `Netlib Polyhedron`.
+2. Click the `…` button beside Icon, then Icon Folders, and add the folder
+   `Mod/NetlibPolyhedra/images` in your FreeCAD user data directory. For
+   FreeCAD 26.3 on Linux that is
+   `~/.local/share/FreeCAD/v26-3/Mod/NetlibPolyhedra/images`. If the file
+   dialog hides `.local`, type the path. Then pick `icon`.
+3. Click Add.
+4. On the Toolbars tab, choose the category Macros on the left. On the right,
+   choose Global to have the button in every workbench, and click New to make a
+   toolbar. Select the macro and move it to the toolbar with the right arrow.
+
+If the button does not appear at once, switch workbench or restart FreeCAD.
+
 ## Use
 
 1. Run the macro. Search by number, name or Johnson number (`J26`), set the
