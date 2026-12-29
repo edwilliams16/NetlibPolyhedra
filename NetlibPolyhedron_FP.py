@@ -26,7 +26,7 @@ Laboratories, with corrections by George W. Hart and others: see README.md.
 __Name__ = "NetlibPolyhedron_FP"
 __Comment__ = "Parametric polyhedra and folding nets from the netlib polyhedra database."
 __Author__ = "Ed Williams"
-__Version__ = "1.1.0"
+__Version__ = "1.1.1"
 __Date__ = "2026-12-28"
 __License__ = "LGPL-2.1-or-later"
 __Requires__ = "FreeCAD >= 1.1"

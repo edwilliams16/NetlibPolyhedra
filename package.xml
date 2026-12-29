@@ -2,14 +2,14 @@
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>NetlibPolyhedra</name>
   <description>Parametric solids and folding nets of the 142 polyhedra in the netlib polyhedra database</description>
-  <version>1.1.0</version>
+  <version>1.1.1</version>
   <date>2026-12-28</date>
 
   <maintainer email="ed@edwilliams.org">Ed Williams</maintainer>
   <author email="ed@edwilliams.org">Ed Williams</author>
   <license file="LICENSE">LGPL-2.1-or-later</license>
 
-  <icon>images/icon.svg</icon>
+  <icon>images/soccer_ball.svg</icon>
   <freecadmin>1.1.0</freecadmin>
 
   <url type="repository" branch="main">https://github.com/edwilliams16/NetlibPolyhedra</url>
