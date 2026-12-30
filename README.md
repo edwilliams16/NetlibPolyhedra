@@ -1,9 +1,10 @@
 # polyhedra
 
-`NetlibPolyhedron_FP.py` is a FreeCAD macro that makes parametric
+`NetlibPolyhedron.FCMacro` is a FreeCAD macro that makes parametric
 (FeaturePython) solids and folding nets of the 142 polyhedra in the
 [netlib polyhedra database](https://netlib.org/polyhedra/). It uses a corrected
-copy of the database, in `poly_fixed/`.
+copy of the database. It replaces a macro
+[published on the FreeCAD forum](https://forum.freecad.org/t/new-polyhedron-macro-based-on-netlib-library/66237).
 
 ![Net of the truncated icosahedron, flat, partly folded and closed](images/folding.png)
 
@@ -16,14 +17,18 @@ With the Addon Manager: in its preferences, add the custom repository
 install NetlibPolyhedra from the list and restart FreeCAD. The macro is
 `NetlibPolyhedron.FCMacro`.
 
-By hand: link `NetlibPolyhedron_FP.py` into the FreeCAD macro directory. Keep
-the name: saved documents need it there to recompute. For FreeCAD 26.3 on Linux:
+By hand: put the whole folder in the `Mod` folder of your FreeCAD user data
+directory, under the name `NetlibPolyhedra`, and copy or link
+`NetlibPolyhedron.FCMacro` into the macro directory. For FreeCAD 26.3 on Linux:
 
 ```
-ln -s "$PWD/NetlibPolyhedron_FP.py" ~/.local/share/FreeCAD/v26-3/Macro/
+git clone https://github.com/edwilliams16/NetlibPolyhedra ~/.local/share/FreeCAD/v26-3/Mod/NetlibPolyhedra
+ln -s ../Mod/NetlibPolyhedra/NetlibPolyhedron.FCMacro ~/.local/share/FreeCAD/v26-3/Macro/
 ```
 
-If you copy the file instead, copy the folder `poly_fixed` beside it.
+If you put an earlier version of `NetlibPolyhedron_FP.py` in the macro
+directory, remove it, so that it is not used instead of this one. Documents made
+with earlier versions still work, and are updated when you save them.
 
 ### Toolbar button
 
@@ -70,7 +75,7 @@ from outside, so they fold downwards.
 
 ```python
 import FreeCAD as App
-import NetlibPolyhedron_FP as N
+import freecad.netlib_polyhedra.polyhedron as N
 
 doc = App.newDocument()
 N.make_polyhedron(doc, 70, build="Faces", edge_length=10)
@@ -81,10 +86,12 @@ N.make_polyhedron(doc, "J26", build="Net", fold=0.5)
 
 | File | Contents |
 |---|---|
-| `NetlibPolyhedron_FP.py` | The macro |
-| `NetlibPolyhedron.FCMacro` | Starts the macro when it is installed by the Addon Manager |
+| `NetlibPolyhedron.FCMacro` | The macro to run |
+| `freecad/netlib_polyhedra/polyhedron.py` | Its code |
+| `freecad/netlib_polyhedra/poly_fixed/` | Corrected data, called `poly_fixed/` below |
+| `NetlibPolyhedron_FP.py` | Lets documents made with versions before 1.2.0 work |
 | `package.xml` | Description for the Addon Manager |
-| `poly_fixed/` | Corrected data, used by the macro |
+| `SECURITY.md` | How to report a security problem |
 | `LICENSE` | Licence of the code |
 
 The `main` branch holds only what the macro needs. The [`dev` branch](https://github.com/edwilliams16/NetlibPolyhedra/tree/dev)
@@ -92,9 +99,10 @@ has the same files and also:
 
 | File | Contents |
 |---|---|
-| `fix_polyhedra.py` | Makes `poly_fixed/` from `poly_all/`: `python3 fix_polyhedra.py poly_all poly_fixed` |
-| `check_polyhedra.py` | Checks data files without FreeCAD: `python3 check_polyhedra.py poly_fixed` |
+| `fix_polyhedra.py` | Makes `poly_fixed/` from `poly_all/`: `python3 fix_polyhedra.py poly_all freecad/netlib_polyhedra/poly_fixed` |
+| `check_polyhedra.py` | Checks data files without FreeCAD: `python3 check_polyhedra.py freecad/netlib_polyhedra/poly_fixed` |
 | `tests/` | `freecadcmd tests/test_netlib_polyhedron.py` builds every polyhedron both ways and compares them |
+| `.github/` | Runs these checks on GitHub after each change |
 | `poly_all/` | Input data: the [netlib files](https://netlib.org/polyhedra/) with earlier corrections to 22 of them merged in |
 
 The two scripts need numpy. The file format is described in
