@@ -8,6 +8,7 @@
   <maintainer email="ed@edwilliams.org">Ed Williams</maintainer>
   <author email="ed@edwilliams.org">Ed Williams</author>
   <license file="LICENSE">LGPL-2.1-or-later</license>
+  <license file="LICENSE-Data">CC-BY-4.0</license>
 
   <icon>images/soccer_ball.svg</icon>
   <freecadmin>1.1.0</freecadmin>
