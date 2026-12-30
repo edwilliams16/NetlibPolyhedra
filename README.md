@@ -139,7 +139,8 @@ by George W. Hart in 1996.
 - The nets of 139, 140 and 141 fold correctly but overlap themselves when flat.
   For 139 and 141 an exhaustive search showed that no net in one piece avoids
   this without cutting facets. For 140 none was found.
-- Tested on Linux with FreeCAD 1.1.1, 1.1.4 and 26.3.
+- Tested on Linux with FreeCAD 1.1.1, 1.1.4 and 26.3, and run by hand on macOS
+  with FreeCAD 1.1.4.
 
 ## Credits and licence
 
