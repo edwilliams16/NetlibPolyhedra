@@ -93,6 +93,7 @@ N.make_polyhedron(doc, "J26", build="Net", fold=0.5)
 | `package.xml` | Description for the Addon Manager |
 | `SECURITY.md` | How to report a security problem |
 | `LICENSE` | Licence of the code |
+| `LICENSE-Data` | Licence of the corrections to the data |
 
 The `main` branch holds only what the macro needs. The [`dev` branch](https://github.com/edwilliams16/NetlibPolyhedra/tree/dev)
 has the same files and also:
@@ -156,8 +157,11 @@ copyright or licence, and appear to be treated as public domain. The
 packages have no restrictions on their use but we recommend you check with the
 authors to be sure".
 
-The corrected files in `poly_fixed/` are free to reuse with attribution to this
-project and to the netlib sources named above.
+The corrections made by this project to the files in `poly_fixed/` are licensed
+under the Creative Commons Attribution 4.0 International licence (CC-BY-4.0):
+see [LICENSE-Data](LICENSE-Data). It covers only those corrections, not the
+original netlib data or the corrections by George W. Hart. Please credit the
+netlib sources named above too.
 
 ## The polyhedra
 
