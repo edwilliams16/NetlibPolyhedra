@@ -10,8 +10,12 @@ import tempfile
 
 import FreeCAD as App
 
+import freecad
+
+# FreeCAD does both of these for an installed addon
 sys.path.insert(0, os.getcwd())
-import NetlibPolyhedron_FP as N
+freecad.__path__.insert(0, os.path.join(os.getcwd(), "freecad"))
+import freecad.netlib_polyhedra.polyhedron as N
 
 failures: list[str] = []
 

@@ -347,16 +347,20 @@ if __name__ == '__main__':
     for a in [x for x in sys.argv[1:] if x != '-v']:
         paths += [os.path.join(a, f) for f in os.listdir(a) if re.fullmatch(r'poly\d+\.txt', f)] if os.path.isdir(a) else [a]
     paths.sort(key=lambda f: int(re.search(r'poly(\d+)', os.path.basename(f)).group(1)))
-    ok = 0
+    ok = bad = 0  # bad: anything but the unavoidable overlaps of the nets of 139-141
     for path in paths:
         try:
             d = analyse(path)
         except Exception as ex:
+            bad += 1
             print(f'{os.path.basename(path)}: CRASH {type(ex).__name__} {ex}'); continue
         if not d['problems']: ok += 1
+        known = d['number'] in (139, 140, 141)
+        bad += any(not (known and x.startswith('overlap')) for x in d['problems'])
         if d['problems'] or verbose:
             print(f"{d['number']:3d} {d['name']}  [solid chi={d.get('chi_s')} vol={d.get('vol_s', float('nan')):.6g}; fold chi={d.get('chi_f')} vol={d.get('vol_f', float('nan')):.6g}]")
             q = d['problems']
             for x in (q if verbose else q[:6]): print('      ' + x)
             if len(q) > 6 and not verbose: print(f'      ... {len(q)-6} more')
     print(f'{ok} of {len(paths)} files have no problems')
+    sys.exit(1 if bad or not paths else 0)

@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code-and-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run ruff check freecad tests NetlibPolyhedron_FP.py
+      - run: python3 -m pip install --user --break-system-packages numpy
+      - run: python3 check_polyhedra.py freecad/netlib_polyhedra/poly_fixed
+
+  freecad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      URL: https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage
+      SHA256: f6dc6ba676e5ac96a565ebc8d657232f94c6158e85b4352141bd1a46f6b43434
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get FreeCAD
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o FreeCAD.AppImage "$URL"
+          echo "$SHA256  FreeCAD.AppImage" | sha256sum -c
+          chmod +x FreeCAD.AppImage
+          ./FreeCAD.AppImage --appimage-extract > /dev/null
+      - name: Build every polyhedron both ways
+        run: |
+          "$RUNNER_TEMP/squashfs-root/AppRun" freecadcmd tests/test_netlib_polyhedron.py | tee log.txt
+          grep -q '^142 polyhedra, 0 failures' log.txt

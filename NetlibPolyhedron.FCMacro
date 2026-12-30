@@ -1,19 +1,18 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""Starts NetlibPolyhedron_FP when it is installed by the Addon Manager.
+"""Starts the macro, which is in Mod/NetlibPolyhedra/freecad/netlib_polyhedra.
 
-The Addon Manager copies only this file to the macro directory. The code and
-data stay in Mod/NetlibPolyhedra, which FreeCAD puts on the Python path.
+The Addon Manager copies only this file to the macro directory.
 """
 
 __Name__ = "Netlib Polyhedron"
 __Comment__ = "Parametric polyhedra and folding nets from the netlib polyhedra database."
 __Author__ = "Ed Williams"
-__Version__ = "1.1.1"
-__Date__ = "2026-12-28"
+__Version__ = "1.2.0"
+__Date__ = "2026-12-30"
 __License__ = "LGPL-2.1-or-later"
 __Requires__ = "FreeCAD >= 1.1"
 __Help__ = "Run the macro and pick a polyhedron. Double-click a net to fold it."
 
-import NetlibPolyhedron_FP
+from freecad.netlib_polyhedra.polyhedron import main
 
-NetlibPolyhedron_FP.main()
+main()
